@@ -1,0 +1,540 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Smug Minnow / How daily games find players</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f7f6ee;color:#163536;font:16px/1.58 system-ui,sans-serif}a{color:#00685d;text-underline-offset:3px}a:hover{color:#a2431a}header{background:#10373a;color:#fffdf2}header>div,.layout{max-width:1310px;margin:auto;padding:0 5%}header>div{padding-block:36px 46px}.brand,small,figcaption,.back{font:650 12px/1.4 system-ui;letter-spacing:.09em;text-transform:uppercase}.brand{color:#bfe782;display:flex;align-items:center;gap:14px}h1,h2{font:normal clamp(38px,5.6vw,76px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:24px 0 16px}header p{color:#cfe2da;max-width:65ch;font-size:18px}header a{display:inline-block;padding:8px 13px;border-radius:5px;color:#f3fff3;border:1px solid #56847c;margin:4px 6px 0 0;text-decoration:none;font-size:14px}header a:first-of-type,header a:hover{background:#c3eb8b;color:#123538;border-color:#c3eb8b}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:5%}nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0}nav summary{color:#53716d;font-size:13px}nav a{display:block;text-decoration:none;font-size:14px;line-height:1.35;padding:6px 4px;font-weight:650}nav b{font-size:12px;margin-right:5px;color:#648179}nav div div{border-left:1px solid #c7d7cc;margin:0 0 6px 12px;padding-left:12px}nav div div a{font-weight:450;color:#455e5b;font-size:13px;padding-block:4px}nav a.active{background:#deecd7;color:#105248}nav details>summary{margin-bottom:12px}main{min-width:0}article{padding:42px 0 32px;border-bottom:1px solid #b5cbc1}h2{font-size:clamp(34px,4vw,48px);margin:0 0 24px}h2 small{display:block;color:#006d5c;margin-bottom:10px}h3{margin:28px 0 12px;font:normal 28px/1.14 Georgia,serif}h4{color:#00665c;font-size:19px;margin-bottom:6px}p,li{max-width:76ch;margin:10px 0 14px}strong,b{color:#035f54}blockquote{margin:20px 0;border-left:4px solid #c27642;background:#f6ead9;padding:5px 18px}blockquote p{font-size:15px}figure{margin:24px 0;background:#fffef8;border:1px solid #d6ded2;padding:20px;border-radius:6px}figcaption{color:#34645f;margin-bottom:14px}.note{font-size:13px;color:#496663;margin:14px 0 0}.bar{display:grid;grid-template-columns:36% 1fr 24px 53px;gap:8px;align-items:center;font-size:14px;text-decoration:none;padding:6px 0}.bar:hover{background:#eff6e8}.bar i{height:15px;background:#1b776c;border-radius:0 3px 3px 0}.bar b,.bar small{text-align:right}.bar small{letter-spacing:0}.scroll{overflow:auto;margin:18px 0}table{width:100%;border-spacing:0;font-size:14px;line-height:1.45}td,th{padding:12px 10px;vertical-align:top;text-align:left;border-bottom:1px solid #d0dad3;min-width:110px}th{background:#163f42;color:white;position:sticky;top:0}tr:nth-child(even){background:#ebefe7}td:first-child{font-weight:650}figure td,figure th{min-width:48px;text-align:center}figure td:first-child,figure th:first-child{text-align:left;min-width:120px}td span{display:block;font-size:12px;color:#4f6463}.grid{max-height:72vh}.grid td:first-child,.grid th:first-child{min-width:54px}.grid td:nth-child(2){min-width:118px}.grid td:nth-child(3){min-width:177px}.grid td:nth-child(4){min-width:146px}.strip{display:flex;gap:1px;margin:5px 0}.strip i{width:8px;height:20px;background:#d6dfd7}.strip .top{background:#00695e}.strip .mid{background:#7eb4a1}.strip .low{background:#c49047}.filters{display:flex;gap:12px;flex-wrap:wrap}label{display:grid;gap:5px;max-width:100%;font-weight:600;font-size:13px}input,select{font:inherit;background:white;color:#143635;max-width:100%;min-width:0;border:1px solid #78988c;padding:9px;border-radius:5px}input[type=number]{width:126px}output{display:block;color:#006457;font-weight:650;margin-top:15px}summary{cursor:pointer}#weeks a{display:inline-block;margin-right:10px}#archive{columns:2}.back{display:inline-block;margin-top:12px}footer{padding:32px 0;color:#48675f;font-size:13px}
+@media(max-width:900px){.layout{display:block}nav{position:static;max-height:none;padding:20px 0 0}nav details[open]{border-bottom:1px solid #c7d7cc}article{padding-top:28px}header>div{padding-block:24px}.bar{font-size:12px;grid-template-columns:42% 1fr 18px 40px;gap:4px}figure{padding:12px}.scroll:not(.grid) table:not(figure table) :is(tbody,tr,td){display:block}.scroll:not(.grid) table:not(figure table) thead{display:none}.scroll:not(.grid) table:not(figure table) td{border:none;padding:5px 10px}.scroll:not(.grid) table:not(figure table) tr{padding:9px 0;border-bottom:1px solid #cedbd3}.scroll:not(.grid) table:not(figure table) td:first-child{color:#016359;font-size:16px}}
+@media print{nav,.back,header a,.filters{display:none}.layout{display:block;padding:0}header>div{padding:18px}article{break-before:page}article:first-child{break-before:auto}.scroll{overflow:visible;max-height:none}td,th,.grid td:nth-child(n){font-size:10px;padding:5px;min-width:0}th{position:static}.strip i{width:5px}tr,figure,blockquote{break-inside:avoid}h3,h4{break-after:avoid}*{print-color-adjust:exact}}
+</style></head><body id="top"><header><div><div class="brand"><svg width="48" height="27" viewBox="0 0 48 27" aria-hidden="true"><path fill="#bfe782" d="M0 2L12 10Q28 -6 47 13Q28 32 12 16L0 25L4 13Z"/><path stroke="#10373a" stroke-width="2.5" fill="none" d="M30 9l7 2m-9 6q6 4 13-1"/></svg>Smug Minnow &nbsp; / &nbsp; Research · 29 Dec 2026</div>
+<h1>How daily games find players</h1><p>What Krillion’s launch tells us, which mechanics travelled between games, and how to test the first hundred players’ experience.</p>
+<a href="#decision">Start with the decision ↓</a><a href="#index">Explore 51 games</a><a href="#prototypes">Five original concepts</a><a href="#economics">Compare costs</a></div></header>
+<div class="layout"><nav aria-label="Contents"><details open id="toc"><summary>Contents · 8 chapters</summary><div><a href="#strategy"><b>01</b> Strategy</a><div><a href="#decision">The decision</a><a href="#priorities">What deserves time now</a></div></div><div><a href="#krillion"><b>02</b> The Krillion case</a><div><a href="#desire">Why the video leaves a question open</a><a href="#timeline">Launch reconstruction</a><a href="#placements">Sponsorship evidence</a></div></div><div><a href="#paid"><b>03</b> How paid exposure can spread</a><div><a href="#cases">What the expenditure bought</a><a href="#counter">Negative evidence</a></div></div><div><a href="#hubs"><b>04</b> Where players find games</a><div><a href="#platforms">Which platform serves which purpose?</a><a href="#rankings">The chart rules change the strategy</a><a href="#mcp">What the two MCP integrations do</a></div></div><div><a href="#people"><b>05</b> Creator partnerships</a><div><a href="#contacts">Contact shortlist</a><a href="#outreach">Ask for a quote first</a></div></div><div><a href="#playlin"><b>06</b> Playlin evidence</a><div><a href="#sample-notes">What the sample says</a><a href="#movement">Compare the trajectories</a><a href="#index">Search 51 games</a></div></div><div><a href="#design"><b>07</b> From rules to original games</a><div><a href="#parts">Sixteen reusable decisions</a><a href="#locker">Which Locker? as a controlled test</a><a href="#prototypes">Five prototype briefs</a><a href="#portfolio">When to combine them</a></div></div><div><a href="#test"><b>08</b> The next experiment</a><div><a href="#launch">A small launch sequence</a><a href="#measure">What to record</a><a href="#economics">Acquisition economics</a><a href="#stop">Decision log</a></div></div></details></nav><main><article><h2 id="strategy"><small>Chapter 01 / 08</small>Strategy</h2>
+<h3 id="decision">The decision</h3>
+<p><strong>Put a playable daily edition of Which Locker? on Smug Minnow’s own site.</strong> Keep the short-form experiment running. A video with few impressions tells us little about whether people enjoy playing. A browser game lets us watch where a willing visitor starts, hesitates, guesses, tries again or leaves.</p>
+<p>Our proposed first milestone is <strong>100 genuine players</strong>. Count distinct first-time starters as an approximation, exclude internal tests and report how many finish. Use the first hundred to find obvious friction and promising behavior. Small differences between variants will need more observations.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Observable evidence</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Can we attract attention?</td>
+<td>Reach, starts and early exits by channel</td>
+<td><a href="#hubs">Distribution</a></td>
+</tr>
+<tr class="even">
+<td>Will people commit?</td>
+<td>A specific locker guess or a submitted prediction</td>
+<td><a href="#parts">Mechanics</a></td>
+</tr>
+<tr class="odd">
+<td>Will they want another try?</td>
+<td>A fresh round started voluntarily and a next-day return</td>
+<td><a href="#test">Experiment plan</a></td>
+</tr>
+<tr class="even">
+<td>Will they bring others?</td>
+<td>A referred player who starts, or a creator who publishes another round</td>
+<td><a href="#people">Creator outreach</a></td>
+</tr>
+<tr class="odd">
+<td>Can we afford to repeat it?</td>
+<td>Cash and human time per retained player, by market</td>
+<td><a href="#economics">Economics</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="priorities">What deserves time now</h3>
+<p><strong>First:</strong> Use one game to test several routes to players. Prepare the daily web version, measure it, submit it to free directories and compare repeat play by source. Continue the planned comparison between Which Locker? and Trapdoor, a daily trivia concept.</p>
+<p><strong>In parallel:</strong> Ask about placement formats, prices and audience geography. A quote can eliminate a channel before we invest production time. Prepare Last Known Position as the next distinct prototype if the first experiment reveals demand for prediction and visual feedback.</p>
+<p><strong>On the shelf:</strong> A full game discovery account, a directory of our own, a large sponsorship campaign and elaborate monetization. A recommendation channel could eventually distribute several games. A directory might become valuable as production costs fall. First find out how much repeat play other directories actually send.</p>
+<blockquote>
+<p><strong>Research rule.</strong> Zero followers and zero spend are useful starting conditions. Preserve expensive examples when they expose a useful mechanism. Estimate which inputs could be reduced, separate paid reach from subsequent behavior, and stop investigating when another fact would no longer change the decision.</p>
+</blockquote>
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="krillion"><small>Chapter 02 / 08</small>The Krillion case</h2>
+<h3 id="desire">Why the video leaves a question open</h3>
+<p><a href="https://krillion.io/">Krillion</a> gives everyone seven daily prompts. A rare valid response scores more. Its developer, kp, described finding the format through TikTok slideshows inspired by Pointless, then pairing it with an existing krill meme. <a href="https://www.fastcompany.com/91647974/krillion-is-hooking-gen-z-and-gen-alpha-heres-what-you-need-to-know-about-the-viral-word-game">Fast Company interview</a> · <a href="https://www.theguardian.com/puzzles/2026/dec/08/you-cant-help-but-play-along-social-medias-favourite-rare-answer-game">Guardian interview</a></p>
+<p>A viewer thinks of an answer, watches someone else commit, and learns how <em>that</em> response scored. The question <strong>“How would mine do?”</strong> survives the reveal. A rare answer also gives someone a reason to tell a story about themselves. Friends can compare results even when each played alone. <a href="https://www.teenvogue.com/story/krillion-gen-z-new-favorite-trivia-game-is-a-balm-for-ai-fatigue">Reported player experiences</a></p>
+<p>The creator gets a recurring prompt, countdown, surprise and reaction. The viewer gets to participate immediately. A binary locker reveal closes that loop for everyone watching, so offer viewers a fresh playable shuffle after the clip. Test whether this generates starts.</p>
+<h3 id="timeline">Launch reconstruction</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>2026</th>
+<th>Evidence</th>
+<th>What it tells us</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>July 15–18</td>
+<td>Reported opening puzzles precede <a href="https://www.fastcompany.com/91647974/krillion-is-hooking-gen-z-and-gen-alpha-heres-what-you-need-to-know-about-the-viral-word-game">July 18 domain registration</a>. First reported archive capture August 3.</td>
+<td>The exact public launch date is unresolved.</td>
+</tr>
+<tr class="even">
+<td>Around launch</td>
+<td>In <a href="https://observer.co.uk/the-critics/games/article/krillion-the-viral-quiz-that-asks-you-to-out-weird-the-internet">The Observer</a>, kp described spending a little to market several TikToks.</td>
+<td>Paid distribution occurred. The interview gives no budget or allocation.</td>
+</tr>
+<tr class="odd">
+<td>August 6–10</td>
+<td>Brian K’s disclosed video appeared August 6. <a href="https://playlin.io/charts/2026-08-10/">Playlin’s August 10 chart</a> covers July 31–August 7. Krillion debuted at #3.</td>
+<td>Timing is consistent with a contribution. TikTok views do not count as Playlin launches.</td>
+</tr>
+<tr class="even">
+<td>August 12–19</td>
+<td><a href="https://www.reddit.com/r/Krillion/">Subreddit</a> established August 12, <a href="https://www.threads.com/@tung.dinhxuanson/post/Db-gFEcmhEw/">Vietnamese-language Threads recommendation</a> August 13, <a href="https://playlin.io/charts/2026-08-17/">#2</a> August 17, <a href="https://www.tiktok.com/@kyzer99/video/7675819783757008161">Kyzer gameplay</a> August 19.</td>
+<td>Exposure had spread across communities. A missing disclosure does not prove an unpaid post.</td>
+</tr>
+<tr class="odd">
+<td>August 26–27</td>
+<td>A <a href="https://www.ndimforums2.com/fe/thread/13071">forum member</a> linked the game and posted a score. Two others shared scores within two hours.</td>
+<td>A small, directly visible example of player-to-player transmission.</td>
+</tr>
+<tr class="even">
+<td>September 7 onward</td>
+<td><a href="https://playlin.io/charts/2026-09-07/">First #1</a>, <a href="https://playlin.io/charts/2026-09-21/">#2 on September 21</a>, then #1 in the remaining study weeks.</td>
+<td>Sustained directory demand. The run included an interruption.</td>
+</tr>
+<tr class="odd">
+<td>Late November</td>
+<td>kp reported six million daily active users to Fast Company.</td>
+<td>Creator-reported scale. It cannot establish the cost of acquiring the first thousand.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="placements">Sponsorship evidence</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Placement</th>
+<th>Disclosure and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aug 6</td>
+<td><a href="https://www.tiktok.com/@briank_fromtiktok/video/7671014699885989134">Brian K</a> · <a href="https://www.tikwm.com/video/7671014699885989134.html">archive</a></td>
+<td>#ad and #sponsored. Roughly 1.74M cumulative views, 97,396 likes, 180 comments and 2,372 shares in the snapshot.</td>
+</tr>
+<tr class="even">
+<td>Aug 23</td>
+<td><a href="https://www.tiktok.com/discover/how-to-make-video-playing-krillion">Diandra’s Puzzles</a></td>
+<td>Dated #ad caption in a discovery index. Weaker evidence than a direct post.</td>
+</tr>
+<tr class="odd">
+<td>Sep 2</td>
+<td><a href="https://www.tiktok.com/@dailyxsav/video/7681002230035598623">Savannah</a> · <a href="https://tokgauge.com/@dailyxsav/video/7681002230035598623">metrics</a></td>
+<td>#KrillionPartner. About 45,200 views, 2,700 likes, 28 comments and 18 shares. Partner wording does not establish a fee.</td>
+</tr>
+<tr class="even">
+<td>Sep 11</td>
+<td><a href="https://www.tiktok.com/@dramaticallydelusional/video/7684395704898440470">Diandra’s Puzzles</a> · <a href="https://www.tikwm.com/video/7684395704898440470.html">archive</a></td>
+<td>Paid partnership and #ad. Repeat activity from one creator.</td>
+</tr>
+<tr class="odd">
+<td>Unresolved</td>
+<td><a href="https://www.tiktok.com/discover/krilliard-io">Second Brian caption</a> and <a href="https://www.tiktok.com/discover/ball-knowledge-references-to-say">Tyrese Pope lead</a></td>
+<td>Promotional wording indexed. Dates or distinct placements remain unconfirmed. Excluded from the dated count.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Brian and Savannah had similar like rates, about 5.6% and 6.0%. Their shares per thousand views differed by more than threefold, about 1.36 versus 0.40. These cumulative snapshots have different exposure windows. Neither gives us attributed signups.</p>
+<blockquote>
+<p><strong>The first thousand remain unaccounted for.</strong> Brian is the earliest disclosed placement we located. Grok’s $2,000–$5,000 estimate is an unverified scenario. No contract, complete roster, launch-day view count or referral log supports a total spend or an acquisition cost.</p>
+</blockquote>
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="paid"><small>Chapter 03 / 08</small>How paid exposure can spread</h2>
+<h3 id="cases">What the expenditure bought</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>Observed example</th>
+<th>Transfer and limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recruit a connected group</td>
+<td><a href="https://builders.simpfly.info/episodes/nikita-bier/transcript">tbh</a> used targeted ads and manual outreach to recruit roughly 100 students. Its founder recalls about 40% school adoption in a day.</td>
+<td>Recruit within one daily-game community. Total spend and paid share unknown.</td>
+</tr>
+<tr class="even">
+<td>Reach recommendation eligibility</td>
+<td><a href="https://www.reddit.com/r/robloxgamedev/comments/1xeckqk/finally_got_10k/">Drive a Cart Downhill!</a> reported roughly $200 in promotion. Concurrent users briefly reached 1,200, fell to two, then grew as the game improved. <a href="https://roblonews.com/games/catalog/10769249409.html">Recorded later</a> at 11,049.</td>
+<td>Paid testing can expose design problems. Subsequent development confounds attribution.</td>
+</tr>
+<tr class="odd">
+<td>Observe a traffic crossover</td>
+<td><a href="https://devforum.roblox.com/t/whens-the-algo-finally-gonna-pick-up-my-game/4903858">Dead Air</a> initially spent 5,000 Robux over five days. The developer continued until recommendations exceeded ads.</td>
+<td>Track traffic after spend ends. Total cost unknown and platform rules differ.</td>
+</tr>
+<tr class="even">
+<td>Amplify demonstrated interest</td>
+<td><a href="https://www.socialmediatoday.com/social-business/larrykim/2015-07-22/top-10-paid-social-media-hacks-all-time">WordStream</a> reported $250, 1,500 reposts and over 100,000 visitors for an already popular story.</td>
+<td>Select a strong creative, then test on a new sample. Existing audience and unpaid share unknown.</td>
+</tr>
+<tr class="odd">
+<td>Make the purchase a story</td>
+<td><a href="https://www.dandad.org/work/d-ad-awards-archive/the-google-job-experiment">Google Job Experiment</a> spent $6 on search ads. Its recap passed a million views. <a href="https://londonist.com/2013/01/have-you-seen-adam-pacittis-billboard">Employ Adam</a> spent £500 and drew 7,700 reposts in a day. <a href="https://www.standard.co.uk/news/uk/date-mark-billboard-valentines-day-a4362176.html">Date Mark</a> spent £425 and received over 2,300 applications in two weeks.</td>
+<td>The spectacle and later publicity carried the story. None establishes a repeatable ad return.</td>
+</tr>
+<tr class="even">
+<td>Test demand early</td>
+<td><a href="https://www.mfmvault.com/episode/kfgBpNJe6Yc?t=3238">Liquid Death</a> reported $1,500 to shoot and about $3,000 to promote a pre-product video. Three million views and distributor inquiries followed.</td>
+<td>A playable demonstration can precede a full product. Video interest alone cannot establish retention.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="counter">Negative evidence</h3>
+<p>A <a href="https://brokeasians.com/i-tested-boosting-a-facebook-post-with-5-does-it-increase-organic-reach/">Facebook operator</a> reported a 32% rise in page reach during a $30 campaign and no visible carryover on later posts. A <a href="https://www.schneems.com/2017/08/23/i-spent-50-on-twitter-ads-so-you-dont-have-to/">developer’s Twitter experiment</a> saw 317 clicks from 21,987 organic impressions and 16 from 4,236 promoted impressions. Paid distribution reached a less responsive audience.</p>
+<p>For Smug Minnow, record two separate outcomes. Did a visitor play? Did that visitor expose someone else who played? A recurring creator can be more valuable than many one-time viewers even if the first post attracts fewer likes.</p>
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="hubs"><small>Chapter 04 / 08</small>Where players find games</h2>
+<h3 id="platforms">Which platform serves which purpose?</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Channel</th>
+<th>Route into the audience</th>
+<th>Practical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://playlin.io/submit/">Playlin</a></td>
+<td>Human review, search, collections, newsletter and saved games. Players launch from the original site.</td>
+<td>Submit a distinctive, free, phone-friendly daily challenge. Credit Smug Minnow as studio.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.alldle.net/creator">Alldle.net</a></td>
+<td>Free listing, daily routines, recommendation pages, analytics. Its study snapshot reported 682K referred plays and 217K players over 30 days, globally.</td>
+<td>Keep hosting. Verify the domain, measure referral quality and consider a badge for homepage eligibility.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://listdle.com/submit">Listdle</a></td>
+<td>Clicks and ratings help determine rank. A single paid homepage slot can contribute to subsequent ranking.</td>
+<td>Start free. Ask for daily price, country mix, unique clicks and traffic after sponsored days.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.astrocade.com/create/mcp">Astrocade</a></td>
+<td>Games live in its feed. A <a href="https://www.astrocade.com/blog/analytics-transforming-creation">platform account</a> describes random initial exposure, playtime signals and possible early delisting.</td>
+<td>Use a separate implementation to test first impressions. Sample size and US share are unknown.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://dles.aukspot.com/">The Dles</a> and <a href="https://dles.gg/">DLES.gg</a></td>
+<td>Independent directories with submission routes.</td>
+<td>Measure each separately. <a href="https://playlin.io/promote/">Playlin’s promotion guide</a> lists more channels.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.plot-hole.com/sponsor-games">Plot-Hole</a></td>
+<td>Offer another game immediately after a puzzle. Listed at $1.33 per day or $7.45 per week.</td>
+<td>Publisher reports 1–2% typical CTR, 13.7% on its best example. Ask about slot sharing. Only 25% reported across US, UK, Canada and Australia combined.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://alldle.games/sponsor">AllDle.games</a></td>
+<td>Listed launch placements at $39.90 and $79.</td>
+<td>Separate business from Alldle.net. Verify volume and audience before booking.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The figures above are historical publisher claims. No platform promises us that volume. Compare dollars per returning participant after geographic filtering. A US-based operator can serve an international audience.</p>
+<h3 id="rankings">The chart rules change the strategy</h3>
+<p><a href="https://playlin.io/curation/">Playlin’s curation policy</a> favors a shared daily puzzle, free browser access and no mandatory login. It accepts AI-assisted work, rejects misleading copies and weighs disruptive advertising against the game. Craig Dugas personally reviews listings. Batch submissions are available.</p>
+<p><a href="https://playlin.io/charts/how-it-works/">Its weekly chart</a> combines Playlin launches and favorites with fading weight from previous weeks. Ordinary searches, new listings, collections and newsletter activity count. Direct responses to sponsored slots, certain homepage features, post-game recommendations and the starter pack are excluded. Genuine later visits can count. The chart publishes Mondays at 8 a.m. Central.</p>
+<p><a href="https://listdle.com/sponsor">Listdle</a> reports about 740K monthly homepage views, 1,000 sponsored clicks a day and about 4% CTR. It says paid clicks can influence later placement. Its <a href="https://listdle.com/sponsor/terms/">terms</a> guarantee neither traffic nor rank. Its <a href="https://listdle.com/about/">rating badge</a> invites genuine reviews. Request performance history from <a href="mailto:sponsorships@listdle.com">sponsorships@listdle.com</a>.</p>
+<p><strong>Different winners.</strong> In 14 paired Sunday and Monday charts, 61 of 280 possible top-20 positions overlapped by title, or 4.36 games per comparison. In the <a href="https://listdle.com/archive/">December 27 Listdle archive</a> and <a href="https://playlin.io/charts/2026-12-28/">December 28 Playlin edition</a>, only Wonderhop, Krillion and Farflung appeared in both top twenties. Hundo was #2 on Listdle and #29 on Playlin. Different windows and formulas also affect overlap. We cannot infer that 78% of users are different.</p>
+<h3 id="mcp">What the two MCP integrations do</h3>
+<p><strong>Alldle for independently hosted games.</strong> A URL can get a listing and basic analytics. Its optional SDK supports round outcomes, events, errors, screens and funnels. Its <a href="https://docs.alldle.net/mcp/tools/">MCP reference</a> separates read access from actions such as submission and deletion. Useful starting queries include audience by country and source, retention by cohort, failure points and before/after comparisons. Verify what identifiers the SDK collects before adding it. <a href="https://docs.alldle.net/listing/before-you-submit/">Submission checklist</a></p>
+<p><strong>Astrocade for games in its feed.</strong> The <a href="https://www.astrocade.com/create/mcp">hosted MCP</a> supports agents including Codex and ChatGPT. It can create, revise and submit games under an authenticated account. Review precedes distribution. Its <a href="https://www.astrocade.com/create/earn">creator program</a> listed a 100K significant-play threshold and $0.10 per thousand with a temporary 4× multiplier. At that base rate a million qualifying plays earns $100. Its <a href="https://www.astrocade.com/terms-of-service">terms</a> grant broad ongoing rights to the platform and restrict use of platform-provided assets. Keep independently owned code and assets separate. Cross-listing an Astrocade build on Playlin remains unverified.</p>
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="people"><small>Chapter 05 / 08</small>Creator partnerships</h2>
+<h3 id="contacts">Contact shortlist</h3>
+<p>These are public routes observed during the investigation. The order reflects fit for the first test. <strong>A creator’s country, the account’s region, our ability to open a post and the audience’s country mix are four separate facts.</strong> US audience share is unverified for the first four.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Creator and region</th>
+<th>Evidence and limits</th>
+<th>Best first contact</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.tiktok.com/@lt_times">LT Times</a> · US-tagged</td>
+<td>22.3K followers. <a href="https://ttanon.com/@lt_times">Snapshot</a> reported median 18.4K views. Timed multi-game videos suit a short challenge. No specific paid deal verified.</td>
+<td>Bio invites DMs or <a href="mailto:lttimes105@gmail.com">lttimes105@gmail.com</a>. Ask about one slot versus a dedicated post.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.tiktok.com/@puzzleswithsophia">Sophia</a> · US-tagged</td>
+<td>2,269 followers at live check. A <a href="https://www.tiktok.com/@puzzleswithsophia/video/7706663372447681799">compilation</a> reached millions in third-party snapshots. Her <a href="https://tikwm.com/video/7712207790697188616.html">Oboe disclosure</a> raises an exclusivity question. Profile access confirmed after a direct-link issue.</td>
+<td>TikTok Message button. Confirm she takes outside partners. No business email found.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.tiktok.com/@genee.lee">Gene Lee</a> · Los Angeles</td>
+<td>34.9K followers. Comedy around games reached millions on selected <a href="https://www.24vids.com/channel/genee.lee">clips</a>. An Astrocade tag alone cannot establish sponsorship.</td>
+<td><a href="mailto:genee.leex@gmail.com">genee.leex@gmail.com</a>. Ask about an original interpretation.</td>
+</tr>
+<tr class="even">
+<td><a href="https://brockpivec.com/portfolio">Brock Pivec</a> · New York</td>
+<td>Roughly 2K TikTok followers in one index. Self-reported <a href="https://medium.com/@brocktherock52/what-actually-held-attention-across-30-days-of-short-form-video-570153c78ef5">cross-platform scale</a>. <a href="https://brockpivec.com/portfolio/brand-ugc">Production</a> listed at $500. Publication fee unknown.</td>
+<td><a href="mailto:brockpivec@gmail.com">brockpivec@gmail.com</a> for brand briefs. <a href="https://www.instagram.com/brockp52/">Instagram</a> for game suggestions.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://collabstr.com/pamdvideos">Debora Pereira</a> · São Paulo</td>
+<td>3,418 followers at check. Portuguese content, majority Brazilian viewers by her account. $50 TikTok or $65 Short listed.</td>
+<td>Collabstr for a localization test. Confirm posting terms before comparing with US distribution.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="outreach">Ask for a quote first</h3>
+<p>Ask for the creator’s preferred format and rate. After interest, request audience countries, the median performance of recent comparable integrations, a link or referral code, posting duration and whether publication is included. Confirm that the fee covers a placement on their account if distribution is the goal. A Message button does not guarantee an open inbox.</p>
+<p><strong>LT Times · draft</strong></p>
+<blockquote>
+<p>Hey! I’ve been watching your timed daily game challenges. We’re building Which Locker? at Smug Minnow. You track a cat as the lockers shuffle, then pick the one it’s hiding in. Do you take paid features in your multi-game runs? I’d love to hear what formats and rates you offer.</p>
+</blockquote>
+<p><strong>Sophia · draft</strong></p>
+<blockquote>
+<p>Hey Sophia! I found you through your ten daily puzzles video. We’re building a quick visual challenge at Smug Minnow. I saw you partner with Oboe. Are you open to featuring games from independent developers too? If so, what does a spot in one of your roundups usually cost?</p>
+</blockquote>
+<p>Direct messages let us test interest while domain mail is inbound-only. For later email outreach, verify outbound sending from dan@smugminnow.com and domain authentication before using the address. The <a href="https://support.google.com/mail/answer/22370">Gmail alias setup</a> needs a sending service. <a href="https://www.smtp2go.com/terms/">SMTP2GO’s terms</a> restrict unsolicited contact. No hosting purchase is necessary to ask by DM.</p>
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="playlin"><small>Chapter 06 / 08</small>Playlin evidence</h2>
+<h3 id="sample-notes">What the sample says</h3>
+<p>Three fresh agents covered ranks 1–14, 15–27 and 28–40. We checked rules against directory entries and selected original games, then compared the December 28 list with every weekly chart from September 7. The 17 charts contain <strong>680 positions and 88 distinct names</strong>. We coded all 40 current games plus 11 former top-ten games outside that edition. The other 37 names remain in the archive.</p>
+<p><strong>Staying on the chart.</strong> Among 36 first-time chart entrants from September 7 through November 30, 35 appeared the following week and 29 remained through four subsequent weeks. That 80.6% describes chart persistence among successful entrants. It says nothing about the chance that a submitted game will chart or the fraction of people who return.</p>
+<p><strong>The most useful contrast.</strong> Only Krillion represented rarity in the top ten through November 2. By December 28 five games did. Many use the same underlying format with a new subject. Precision scoring travelled across resizing, sketching, geography and interval selection. Six games reached the top ten in that family, occupying 33 weekly slots. Size It Up and Extraplot alone accounted for 23.</p>
+<figure><figcaption>Primary mechanic · December 28 edition</figcaption><a class="bar" href="#index" data-family="R"><span>Rarity and collisions</span><i style="width:100.00%"></i><b>13</b><small>32.5%</small></a><a class="bar" href="#index" data-family="D"><span>Progressive identification</span><i style="width:53.85%"></i><b>7</b><small>17.5%</small></a><a class="bar" href="#index" data-family="E"><span>Precision and bounds</span><i style="width:46.15%"></i><b>6</b><small>15%</small></a><a class="bar" href="#index" data-family="B"><span>Changing state and constraints</span><i style="width:46.15%"></i><b>6</b><small>15%</small></a><a class="bar" href="#index" data-family="G"><span>Associations and groups</span><i style="width:38.46%"></i><b>5</b><small>12.5%</small></a><a class="bar" href="#index" data-family="C"><span>Predict the crowd</span><i style="width:15.38%"></i><b>2</b><small>5%</small></a><a class="bar" href="#index" data-family="P"><span>Mixed perception</span><i style="width:7.69%"></i><b>1</b><small>2.5%</small></a><p class="note">Select a row to inspect its games. Each title counts once. Mixed modes are classified by the main player decision.</p></figure>
+<h3 id="movement">Compare the trajectories</h3>
+<p>Perceptle went from #26 to #2 in five appearances. Size It Up stayed in the top ten throughout its 16 appearances. Range Squeeze reached the top ten once, then left the 40. Its confidence rule is an attractive design experiment with limited evidence of durable popularity.</p>
+<figure><figcaption>Chart position · first five consecutive appearances</figcaption><div class="scroll"><table><thead><tr><th>Game</th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th></tr></thead><tbody><tr><td><a href="https://playlin.io/game/perceptle/">Perceptle</a></td><td style="background:rgba(21,145,119,0.120)">#26</td><td style="background:rgba(21,145,119,0.240)">#11</td><td style="background:rgba(21,145,119,0.272)">#7</td><td style="background:rgba(21,145,119,0.304)">#3</td><td style="background:rgba(21,145,119,0.312)">#2</td></tr><tr><td><a href="https://playlin.io/game/farflung/">Farflung</a></td><td style="background:rgba(21,145,119,0.024)">#38</td><td style="background:rgba(21,145,119,0.184)">#18</td><td style="background:rgba(21,145,119,0.232)">#12</td><td style="background:rgba(21,145,119,0.264)">#8</td><td style="background:rgba(21,145,119,0.256)">#9</td></tr><tr><td><a href="https://playlin.io/game/hundo/">Hundo</a></td><td style="background:rgba(21,145,119,0.032)">#37</td><td style="background:rgba(21,145,119,0.184)">#18</td><td style="background:rgba(21,145,119,0.224)">#13</td><td style="background:rgba(21,145,119,0.224)">#13</td><td style="background:rgba(21,145,119,0.224)">#13</td></tr><tr><td><a href="https://playlin.io/game/crowdle/">Crowdle</a></td><td style="background:rgba(21,145,119,0.104)">#28</td><td style="background:rgba(21,145,119,0.176)">#19</td><td style="background:rgba(21,145,119,0.192)">#17</td><td style="background:rgba(21,145,119,0.200)">#16</td><td style="background:rgba(21,145,119,0.200)">#16</td></tr><tr><td><a href="https://playlin.io/game/size-it-up/">Size It Up</a></td><td style="background:rgba(21,145,119,0.312)">#2</td><td style="background:rgba(21,145,119,0.320)">#1</td><td style="background:rgba(21,145,119,0.312)">#2</td><td style="background:rgba(21,145,119,0.312)">#2</td><td style="background:rgba(21,145,119,0.312)">#2</td></tr><tr><td><a href="https://playlin.io/game/extraplot/">Extraplot</a></td><td style="background:rgba(21,145,119,0.304)">#3</td><td style="background:rgba(21,145,119,0.312)">#2</td><td style="background:rgba(21,145,119,0.304)">#3</td><td style="background:rgba(21,145,119,0.304)">#3</td><td style="background:rgba(21,145,119,0.296)">#4</td></tr></tbody></table></div><p class="note">W1 is the first chart appearance for each title. Darker cells indicate a higher rank. Weeks begin on different dates.</p></figure>
+<p>Different titles do not always represent independent evidence. Size It Up and Magnitudle share a publisher. Moonshot and Hooked do too. Boreen and Boreen England are one creative lineage. A familiar brand, marketing budget or editorial exposure can confound performance. No chart isolates the causal effect of a mechanic.</p>
+<h3 id="index">Search 51 games</h3>
+<p>Use the filters to compare a rule across subjects. Game names link to individual sources. Open a rank strip for weekly positions. The archive includes the other 37 uncoded titles.</p>
+<section class="filters"><label>Sample<select id=sample><option value=current>December 28 chart</option><option value=ten>Ever in top 10 during study</option><option value=extra>Former top 10 outside current 40</option><option value=all>All coded titles</option></select></label><label>Primary family<select id=family><option value="">All families</option></select></label><label>Find a game or mechanic<input id=q type=search placeholder="e.g. feedback"></label></section>
+<p id=count aria-live=polite></p><p style="font-size:13px">September 7 → December 28, one strip per game. <b>Dark teal 1–10</b> · green 11–20 · ochre 21–40 · grey outside. Hover or expand ranks for exact values.</p>
+<div class="scroll grid"><table><thead><tr><th>Dec 28</th><th>Game / credit</th><th>Player decision</th><th>Adaptation</th><th>17 weeks</th></tr></thead><tbody id=body><tr><td>1</td><td><a href="https://playlin.io/game/krillion/">Krillion</a></td><td>Choose an uncommon valid answer before timeout.</td><td>Translate a score into a visible journey.</td><td>17 appearances</td></tr><tr><td>2</td><td><a href="https://playlin.io/game/variant-marvel/">Variant</a></td><td>Recall an obscure example from a familiar story world.</td><td>Make deep knowledge valuable.</td><td>3 appearances</td></tr><tr><td>3</td><td><a href="https://playlin.io/game/perceptle/">Perceptle</a></td><td>Combine five different perceptual judgments.</td><td>Change the judgment while keeping one total.</td><td>9 appearances</td></tr><tr><td>4</td><td><a href="https://playlin.io/game/crowdle/">Crowdle</a></td><td>Find the four most frequent survey responses.</td><td>Acknowledge near misses outside the winning set.</td><td>12 appearances</td></tr><tr><td>5</td><td><a href="https://playlin.io/game/med-rare/">MedRare</a></td><td>Choose an uncommon valid response to a case.</td><td>Let invalid answers cost time and valid ones lock.</td><td>2 appearances</td></tr><tr><td>6</td><td><a href="https://playlin.io/game/wonderhop/">Wonderhop</a></td><td>Switch between frequency and age objectives.</td><td>Reverse what counts as a good answer.</td><td>7 appearances</td></tr><tr><td>7</td><td><a href="https://playlin.io/game/number-waffle/">Number Waffle</a></td><td>Swap digits to satisfy crossing constraints.</td><td>Reward spare moves after basic success.</td><td>17 appearances</td></tr><tr><td>8</td><td><a href="https://playlin.io/game/size-it-up/">Size It Up</a></td><td>Resize a silhouette relative to a known reference.</td><td>Turn the guess into a gesture.</td><td>16 appearances</td></tr><tr><td>9</td><td><a href="https://playlin.io/game/extraplot/">Extraplot</a></td><td>Draw a missing trend and compare with real data.</td><td>Superimpose prediction and truth.</td><td>7 appearances</td></tr><tr><td>10</td><td><a href="https://playlin.io/game/minellion/">Minellion</a></td><td>Recall uncommon items from a game world.</td><td>Include past versions for long-time fans.</td><td>2 appearances</td></tr><tr><td>11</td><td><a href="https://playlin.io/game/layers/">Layers</a></td><td>Solve small puzzles before grouping revealed words.</td><td>Use early answers as later material.</td><td>13 appearances</td></tr><tr><td>12</td><td><a href="https://playlin.io/game/poople/">Poople</a></td><td>Reach a fixed target through legal one-letter changes.</td><td>Compare path efficiency.</td><td>17 appearances</td></tr><tr><td>13</td><td><a href="https://playlin.io/game/jinxed/">Jinxed</a></td><td>See how often others chose your answer. Multiplayer splits points on matches.</td><td>Make a collision affect both players.</td><td>6 appearances</td></tr><tr><td>14</td><td><a href="https://playlin.io/game/eurillion/">Eurillion</a></td><td>Supply rare valid examples under a clock.</td><td>Give exceptional answers memorable names.</td><td>6 appearances</td></tr><tr><td>15</td><td><a href="https://playlin.io/game/marveldle/">Marveldle</a></td><td>Infer a character from several feedback attributes.</td><td>Make one wrong guess resolve several questions.</td><td>4 appearances</td></tr><tr><td>16</td><td><a href="https://playlin.io/game/farflung/">Farflung</a></td><td>Pin a valid country while avoiding obvious answers.</td><td>Move open recall onto a map.</td><td>9 appearances</td></tr><tr><td>17</td><td><a href="https://playlin.io/game/boreen/">Boreen</a></td><td>Use uncommon local knowledge to progress along a route.</td><td>Make local familiarity a competitive advantage.</td><td>3 appearances</td></tr><tr><td>18</td><td><a href="https://playlin.io/game/crease/">Crease</a></td><td>Fold paper into a specified outline.</td><td>Display overlap as the player manipulates the object.</td><td>4 appearances</td></tr><tr><td>19</td><td><a href="https://playlin.io/game/moonshot/">Moonshot</a></td><td>Target a specified rarity band after changing objectives.</td><td>Aim between the extremes.</td><td>10 appearances</td></tr><tr><td>20</td><td><a href="https://playlin.io/game/cliffle/">Cliffle</a></td><td>Aim at the tenth item on a ranked list.</td><td>Make the boundary the valuable target.</td><td>6 appearances</td></tr><tr><td>21</td><td><a href="https://playlin.io/game/dartwords/">Dartwords</a></td><td>Use words as probes that provoke contextual clues.</td><td>Make hints depend on the guess.</td><td>17 appearances</td></tr><tr><td>22</td><td><a href="https://playlin.io/game/hooked/">Hooked</a></td><td>Produce many valid examples under a clock with rarity bonuses.</td><td>Trade easy volume for higher value.</td><td>4 appearances</td></tr><tr><td>23</td><td><a href="https://playlin.io/game/eraly/">Eraly</a></td><td>Place events in time with era-dependent tolerance.</td><td>Scale precision demands to uncertainty.</td><td>6 appearances</td></tr><tr><td>24</td><td><a href="https://playlin.io/game/middle-word/">Middle Word</a></td><td>Narrow an alphabetical interval with direction and distance.</td><td>Display the shrinking search area.</td><td>4 appearances</td></tr><tr><td>25</td><td><a href="https://playlin.io/game/kabloom/">Kabloom</a></td><td>Answer successive prompts without reusing answers.</td><td>Give an easy choice an opportunity cost.</td><td>2 appearances</td></tr><tr><td>26</td><td><a href="https://playlin.io/game/mayhex-babushka/">Babushka</a></td><td>Build an ascending chain of ranked items.</td><td>A small success leaves room for future moves.</td><td>5 appearances</td></tr><tr><td>27</td><td><a href="https://playlin.io/game/seldom/">Seldom</a></td><td>Offer five different unusual responses to one prompt.</td><td>Reward depth within one category.</td><td>16 appearances</td></tr><tr><td>28</td><td><a href="https://playlin.io/game/hank-green-4x3/">4 × 3</a></td><td>Build four triplets with one shared item.</td><td>Let a single clue support multiple interpretations.</td><td>17 appearances</td></tr><tr><td>29</td><td><a href="https://playlin.io/game/hundo/">Hundo</a></td><td>Estimate five bounded numbers and minimize total error.</td><td>Give errors consistent units across rounds.</td><td>10 appearances</td></tr><tr><td>30</td><td><a href="https://playlin.io/game/ribbit/">Ribbit</a></td><td>Find words while letters disappear and hidden pieces emerge.</td><td>Let the board change after each solve.</td><td>8 appearances</td></tr><tr><td>31</td><td><a href="https://playlin.io/game/globle/">Globle</a></td><td>Guess countries and use distance heat to narrow the target.</td><td>Turn misses into spatial information.</td><td>17 appearances</td></tr><tr><td>32</td><td><a href="https://playlin.io/game/boreen-england/">Boreen England</a></td><td>Advance on a road with uncommon answers in a regional edition.</td><td>Reuse a format with a related community.</td><td>1 appearances</td></tr><tr><td>33</td><td><a href="https://playlin.io/game/wordle/">Wordle</a></td><td>Infer a word from letter membership and position.</td><td>Separate two kinds of partial success.</td><td>17 appearances</td></tr><tr><td>34</td><td><a href="https://playlin.io/game/spotle/">Spotle</a></td><td>Identify an artist using multiple attribute comparisons.</td><td>Expose which dimensions improved.</td><td>3 appearances</td></tr><tr><td>35</td><td><a href="https://playlin.io/game/scrandle/">Scrandle 2</a></td><td>Pick the more popular of two food photos.</td><td>Separate personal taste from a forecast.</td><td>17 appearances</td></tr><tr><td>36</td><td><a href="https://playlin.io/game/songless/">Songless</a></td><td>Recognize a recording from progressively longer excerpts.</td><td>Offer more evidence at a score cost.</td><td>17 appearances</td></tr><tr><td>37</td><td><a href="https://playlin.io/game/linklit/">LINKLIT</a></td><td>Form overlapping phrases between two endpoints.</td><td>Make every interior answer satisfy two clues.</td><td>1 appearances</td></tr><tr><td>38</td><td><a href="https://playlin.io/game/map-tap/">MapTap</a></td><td>Pin cities on a globe and score distance.</td><td>Show exactly where the miss landed.</td><td>17 appearances</td></tr><tr><td>39</td><td><a href="https://playlin.io/game/connections/">Connections</a></td><td>Partition a set into hidden categories.</td><td>Leave plausible but incompatible groupings.</td><td>17 appearances</td></tr><tr><td>40</td><td><a href="https://playlin.io/game/bracket-city/">Bracket City</a></td><td>Resolve nested clues to complete a passage.</td><td>Each answer changes what can be read next.</td><td>7 appearances</td></tr></tbody></table></div>
+<details><summary>Complete weekly rankings and links to all 17 sources</summary><p id=weeks></p><label>Week<select id=week></select></label><ol id=archive></ol></details>
+
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="design"><small>Chapter 07 / 08</small>From rules to original games</h2>
+<h3 id="parts">Sixteen reusable decisions</h3>
+<p>The codes connect the proposals below to the evidence. Titles in the <a href="#index">index</a> link to the rules. Each title has one primary family in the counts, but it can supply several design ideas.</p>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Mechanic</th>
+<th>What the player does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M01</td>
+<td>Estimation</td>
+<td>Make a plausible attempt without exact knowledge</td>
+<td>Hundo</td>
+</tr>
+<tr class="even">
+<td>M02</td>
+<td>Proximity</td>
+<td>Earn credit for how close a guess lands</td>
+<td>MapTap</td>
+</tr>
+<tr class="odd">
+<td>M03</td>
+<td>Prediction overlay</td>
+<td>See the gap between a guess and reality</td>
+<td>Extraplot</td>
+</tr>
+<tr class="even">
+<td>M04</td>
+<td>Confidence</td>
+<td>Choose how wide a safety margin to take</td>
+<td>Range Squeeze</td>
+</tr>
+<tr class="odd">
+<td>M05</td>
+<td>Progressive disclosure</td>
+<td>Narrow the target with each miss</td>
+<td>Globle, Spotle</td>
+</tr>
+<tr class="even">
+<td>M06</td>
+<td>Information cost</td>
+<td>Trade potential score or a guess for evidence</td>
+<td>Songless, Originle</td>
+</tr>
+<tr class="odd">
+<td>M07</td>
+<td>Rarity</td>
+<td>Choose a valid response other people may overlook</td>
+<td>Krillion, Farflung</td>
+</tr>
+<tr class="even">
+<td>M08</td>
+<td>Consensus</td>
+<td>Predict what other people prefer</td>
+<td>Crowdle, Scrandle 2</td>
+</tr>
+<tr class="odd">
+<td>M09</td>
+<td>Collision</td>
+<td>Avoid splitting a reward with someone else</td>
+<td>Jinxed multiplayer</td>
+</tr>
+<tr class="even">
+<td>M10</td>
+<td>Resource depletion</td>
+<td>Preserve future moves while solving the current problem</td>
+<td>Kabloom, Number Waffle</td>
+</tr>
+<tr class="odd">
+<td>M11</td>
+<td>Escalating threshold</td>
+<td>Decide how far to advance before options run out</td>
+<td>Babushka</td>
+</tr>
+<tr class="even">
+<td>M12</td>
+<td>Nested objectives</td>
+<td>Turn an intermediate solution into the next clue</td>
+<td>Layers, Bracket City</td>
+</tr>
+<tr class="odd">
+<td>M13</td>
+<td>Direct manipulation</td>
+<td>Express a prediction with a gesture</td>
+<td>Size It Up, Crease</td>
+</tr>
+<tr class="even">
+<td>M14</td>
+<td>Visible progression</td>
+<td>See cumulative performance as distance or growth</td>
+<td>Boreen, Krillion</td>
+</tr>
+<tr class="odd">
+<td>M15</td>
+<td>Alternating objectives</td>
+<td>Switch goals without relearning the controls</td>
+<td>Wonderhop, Moonshot</td>
+</tr>
+<tr class="even">
+<td>M16</td>
+<td>Rapid perception</td>
+<td>Judge quickly and compare several short trials</td>
+<td>Perceptle</td>
+</tr>
+</tbody>
+</table></div>
+<p>The distinction between choosing an unusual answer and avoiding a live collision matters. <a href="https://jinxed.party/about">Jinxed</a> splits points in multiplayer. Its solo mode reveals frequencies. <a href="https://pzlgames.com/games/crowdle/">Crowdle Classic</a> allows unlimited guesses with hints. The Lightning mode introduces a clock. Those are materially different player decisions.</p>
+<h3 id="locker">Which Locker? as a controlled test</h3>
+<p><strong>Baseline.</strong> The cat enters a locker. Everyone sees the same daily shuffle. Players make one exact pick, see the answer and can play a separate practice round. Share a result without revealing the correct number. Keep the exact-answer comment format on social media.</p>
+<p><strong>First variation · M04 + M10 + M16.</strong> After an initial pick, let the player keep one locker for 100 points or cover two for 40 total. Show the same replay and result screen in both groups. A miss scores zero. Watch whether the extra decision improves voluntary replay enough to justify any extra exits. The values are starting hypotheses.</p>
+<p><strong>Later, one change at a time.</strong> Test a paid-in-points replay, proximity credit, an overlay of the cat’s route, a five-round total or a prediction of the most popular wrong answer. For the last option, collect real responses and state the sample size. Avoid rewarding proximity until we establish that adjacent lockers represent meaningful near misses.</p>
+<h3 id="prototypes">Five prototype briefs</h3>
+<h4 id="last-known-position">01 · Last Known Position</h4>
+<p><strong>M01 M02 M03 M13 M16</strong> · A buoy drifts behind a fog bank. Tap the far edge where it should emerge. The fog clears and the real trajectory crosses your mark. Use three seeded currents per day. Start with constant velocity, then introduce acceleration or deflection with visible cues. Compare a numerical score with a superimposed path. Measure fresh-round starts. This is the strongest new prototype because the score needs neither votes nor a content database.</p>
+<h4 id="cut-it-close">02 · Cut It Close</h4>
+<p><strong>M01 M02 M10 M13</strong> · Draw a line to remove 30% of an irregular shape. The remainder becomes the next board. Score five cuts by total absolute percentage-point error. Compare continuing with the remainder against resetting to a fresh shape. Check whether tiny fragments make touch input unfair. Review existing cutting games before investing in production.</p>
+<h4 id="how-sure-are-you">03 · How Sure Are You?</h4>
+<p><strong>M02 M04 M05 M06</strong> · Answer a visual question now for 100, expose a clue for 75, replay for 50 or remove half the choices for 25. Test one clue first. Measure clue use, recovery after errors and abandonment. The same rule can become a mode inside Which Locker? before a standalone game exists.</p>
+<h4 id="one-step-bigger">04 · One Step Bigger</h4>
+<p><strong>M01 M10 M11 M14</strong> · From a finite hand of objects, build the longest increasing weight chain. A large jump is safe now but erases future options. Reveal exact weights and the best possible chain at the end. Use specified objects with fixed masses to avoid ambiguous comparisons. Compare an open hand against drawing replacements.</p>
+<h4 id="read-the-room">05 · Read the Room</h4>
+<p><strong>M04 M07 M08 M15</strong> · Make a personal choice among four images, forecast the most popular choice and estimate the share agreeing with you. Show a frozen pilot distribution and sample size. Compare the personal reveal alone against the added forecast. A related experiment, <strong>The Other Exit</strong>, alternates between seeking and avoiding the most popular valid route through a maze. Both depend on real votes.</p>
+<h3 id="portfolio">When to combine them</h3>
+<p>Use the same seed generation, touch controls, result cards and event definitions across prototypes. Start each independently. If two earn repeat play, compare a short daily sequence against separate games. In one version the first rounds contribute to a score. In the other, they unlock evidence for a final decision, borrowing M12. Count how many players reach and finish that final round.</p>
+<a class="back" href="#top">↑ Return to overview</a></article><article><h2 id="test"><small>Chapter 08 / 08</small>The next experiment</h2>
+<h3 id="launch">A small launch sequence</h3>
+<div class="scroll"><table>
+
+<thead>
+<tr class="header">
+<th>Order</th>
+<th>Work</th>
+<th>Decision it enables</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Release a phone-friendly, free daily Which Locker? with a stable URL, no login, clear scoring, a replay and an optional new practice round. Test first visits in a clean browser.</td>
+<td>Can players start and understand the rules without help?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Apply to Playlin, Alldle and Listdle. Use source tags where permitted and record referrers. Keep an unassigned bucket.</td>
+<td>Which hubs supply starters and returning players?</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Continue Which Locker? versus Trapdoor under the original seven-day, four-hour distribution constraint. Keep the planned 11 a.m. and 8 p.m. Central slots balanced between formats.</td>
+<td>Which produces more voluntary actions per human distribution hour?</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Ask creators for terms. Start with LT Times and Sophia. Compare audience fit and typical performance with the free baseline.</td>
+<td>Is it worth buying a placement?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>After baseline checks, test one change, beginning with the optional second locker. Randomize by player within a shared daily seed and keep treatment stable.</td>
+<td>Does the added choice earn another round?</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>If useful, test a separate Astrocade implementation. Compare first impressions within its feed.</td>
+<td>Can strangers understand it quickly? Platform populations make direct cross-channel comparisons tentative.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Provisional effort split for two weeks: 35% product, 25% content, 20% acquisition, 10% measurement, 10% research. Adjust after the first real bottleneck. No spending is assumed.</p>
+<h3 id="measure">What to record</h3>
+<p><strong>Social.</strong> Record fixed-age reach, exact-answer comments, shares, profile visits and distribution minutes by post and platform. Define eligible voluntary actions before reviewing results. Report total actions and distinct participants separately where possible. The original 25–40% perceived trackability target is a calibration hypothesis. A correct guess alone cannot establish that someone tracked the cat.</p>
+<p><strong>Game.</strong> Record source, country where available in aggregate, variant, daily seed, start, first pick, finish, optional replay, fresh-round start, share action, resulting referred start and next-day return. Keep daily and practice rounds separate. A share-button click is not evidence that another player arrived.</p>
+<p><strong>Primary test.</strong> Divide unique first-round starters who voluntarily start a fresh round by all eligible first-round starters in each version. Watch completion and next-day return as guardrails. Report denominators and uncertainty. If people leave before the shuffle, fix entry. If they finish but never choose another round, revisit the reveal or difficulty before buying traffic.</p>
+<h3 id="economics">Acquisition economics</h3>
+<p>A $50 placement with 100,000 views and 2% US exposure costs $25 per thousand US views. A $100 placement with 50,000 views and 40% US exposure costs $5. Both are hypothetical. Compare the cost per retained participant once you can measure it. Keep the US separate and optionally compare Canada, the UK, Australia and New Zealand. Test other markets on their own economics.</p>
+<figure><figcaption>Placement calculator · hypothetical inputs</figcaption><div class="filters"><label>Fee in USD<input id="fee" type="number" min="0"  value="100"></label><label>Total views<input id="views" type="number" min="0"  value="50000"></label><label>US share (%)<input id="pct" type="number" min="0" max="100" value="40"></label><label>US returners<input id="ret" type="number" min="0"  value="20"></label></div><output id="result" aria-live="polite">$5 per thousand US views · $5 per US returner</output><p class="note">Returners are an independent input. Enter only players attributed to this placement. Use zero for unknown.</p></figure>
+<p><strong>Paid test ladder.</strong> Preserve a $0 control. A $5–10 test can check delivery if the platform allows it. Compare a $25 boost of a demonstrated winner with $25 directed at a concentrated puzzle community. Only test a longer $50 placement if the smaller trial shows useful participation. These are design options, not approved purchases.</p>
+<p><strong>Illustrative $97.45 alternative.</strong> A free suggestion to Brock, $40 proposed for Sophia, Debora’s published $50 and Plot-Hole’s $7.45 week were an early scenario. Sophia never quoted that price. Debora’s majority-Brazil audience makes the bundle unsuitable for a clean US comparison. Reprice before considering it.</p>
+<p><strong>Estimate unpaid lift</strong> by subtracting expected unpaid impressions on comparable untreated content from observed unpaid impressions, then dividing by paid impressions. Compare equal post ages and allow negative results. Keep traffic after the paid period separate. If paid and unpaid impressions cannot be distinguished, report total reach and leave the ratio unknown.</p>
+<h3 id="stop">Decision log</h3>
+<ul>
+<li><strong>Build next</strong> when the game earns enough fresh rounds to justify testing another mechanic. Use Last Known Position to examine the value of a visual reveal.</li>
+<li><strong>Spend only after</strong> measuring free acquisition and seeing a plausible cost per retained player. Preserve a comparable untreated group.</li>
+<li><strong>Research next</strong> only if it could change a decision. The best remaining questions are Listdle’s actual rates, comparable creator audience data and whether after-spend referrals persist.</li>
+<li><strong>Keep separate</strong> the original campaign’s <a href="https://docs.google.com/spreadsheets/d/1Wh94mONMWS8q__kxGdvRTze0LgnjxaZtPvRXYGXwglI/edit">operational records</a> and this December 29 research snapshot. The guide contains no live performance dashboard or new commitments.</li>
+</ul>
+<a class="back" href="#top">↑ Return to overview</a></article><footer>Smug Minnow · Research snapshot, December 29, 2026. Sources are linked at the point of use. Public pages and counts may change. The game index and calculator run locally.</footer></main></div>
+<script>
+
+const data={"r":[{"name":"Krillion","url":"https://playlin.io/game/krillion/","maker":"kp · krillion.io","f":"R","move":"Choose an uncommon valid answer before timeout.","take":"Translate a score into a visible journey.","h":[1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"name":"Variant","url":"https://playlin.io/game/variant-marvel/","maker":"","f":"R","move":"Recall an obscure example from a familiar story world.","take":"Make deep knowledge valuable.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,2,2]},{"name":"Perceptle","url":"https://playlin.io/game/perceptle/","maker":"","f":"P","move":"Combine five different perceptual judgments.","take":"Change the judgment while keeping one total.","h":[0,0,0,0,0,0,0,0,26,11,7,3,2,2,2,3,3]},{"name":"Crowdle","url":"https://playlin.io/game/crowdle/","maker":"PZL Games","f":"C","move":"Find the four most frequent survey responses.","take":"Acknowledge near misses outside the winning set.","h":[0,0,0,0,0,28,19,17,16,16,20,19,14,13,3,4,4]},{"name":"MedRare","url":"https://playlin.io/game/med-rare/","maker":"","f":"R","move":"Choose an uncommon valid response to a case.","take":"Let invalid answers cost time and valid ones lock.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,5]},{"name":"Wonderhop","url":"https://playlin.io/game/wonderhop/","maker":"","f":"R","move":"Switch between frequency and age objectives.","take":"Reverse what counts as a good answer.","h":[0,0,0,0,0,0,0,0,0,0,19,11,11,8,9,5,6]},{"name":"Number Waffle","url":"https://playlin.io/game/number-waffle/","maker":"James Robinson · Waffle Studio","f":"B","move":"Swap digits to satisfy crossing constraints.","take":"Reward spare moves after basic success.","h":[2,3,3,3,3,4,5,6,6,4,5,6,6,6,7,9,7]},{"name":"Size It Up","url":"https://playlin.io/game/size-it-up/","maker":"SideQuestTeej · GriddleLink Games","f":"E","move":"Resize a silhouette relative to a known reference.","take":"Turn the guess into a gesture.","h":[0,2,1,2,2,2,2,3,2,2,2,4,5,4,6,6,8]},{"name":"Extraplot","url":"https://playlin.io/game/extraplot/","maker":"GuessDash","f":"E","move":"Draw a missing trend and compare with real data.","take":"Superimpose prediction and truth.","h":[0,0,0,0,0,0,0,0,0,0,3,2,3,3,4,8,9]},{"name":"Minellion","url":"https://playlin.io/game/minellion/","maker":"Hydro","f":"R","move":"Recall uncommon items from a game world.","take":"Include past versions for long-time fans.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,31,10]},{"name":"Layers","url":"https://playlin.io/game/layers/","maker":"Hidden Layer Labs","f":"G","move":"Solve small puzzles before grouping revealed words.","take":"Use early answers as later material.","h":[0,0,0,0,8,3,3,4,3,3,4,5,4,5,8,10,11]},{"name":"Poople","url":"https://playlin.io/game/poople/","maker":"Elias Furst","f":"B","move":"Reach a fixed target through legal one-letter changes.","take":"Compare path efficiency.","h":[6,10,10,9,5,5,7,7,7,5,6,7,7,7,10,12,12]},{"name":"Jinxed","url":"https://playlin.io/game/jinxed/","maker":"","f":"R","move":"See how often others chose your answer. Multiplayer splits points on matches.","take":"Make a collision affect both players.","h":[0,0,0,0,0,0,0,0,0,0,0,18,15,14,15,14,13]},{"name":"Eurillion","url":"https://playlin.io/game/eurillion/","maker":"Clipsie","f":"R","move":"Supply rare valid examples under a clock.","take":"Give exceptional answers memorable names.","h":[0,0,0,0,0,0,0,0,0,0,0,12,12,9,11,11,14]},{"name":"Marveldle","url":"https://playlin.io/game/marveldle/","maker":"Bernique","f":"D","move":"Infer a character from several feedback attributes.","take":"Make one wrong guess resolve several questions.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,32,18,17,15]},{"name":"Farflung","url":"https://playlin.io/game/farflung/","maker":"","f":"R","move":"Pin a valid country while avoiding obvious answers.","take":"Move open recall onto a map.","h":[0,0,0,0,0,0,0,0,38,18,12,8,9,10,14,13,16]},{"name":"Boreen","url":"https://playlin.io/game/boreen/","maker":"Oisín McKnight","f":"R","move":"Use uncommon local knowledge to progress along a route.","take":"Make local familiarity a competitive advantage.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,18,17]},{"name":"Crease","url":"https://playlin.io/game/crease/","maker":"Nick · Blame Nick","f":"B","move":"Fold paper into a specified outline.","take":"Display overlap as the player manipulates the object.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,33,29,21,18]},{"name":"Moonshot","url":"https://playlin.io/game/moonshot/","maker":"Moonshot Games","f":"R","move":"Target a specified rarity band after changing objectives.","take":"Aim between the extremes.","h":[0,0,0,0,0,0,0,22,11,9,9,9,10,12,13,16,19]},{"name":"Cliffle","url":"https://playlin.io/game/cliffle/","maker":"kfudaman","f":"E","move":"Aim at the tenth item on a ranked list.","take":"Make the boundary the valuable target.","h":[0,0,0,0,0,0,0,0,0,0,0,21,8,11,12,15,20]},{"name":"Dartwords","url":"https://playlin.io/game/dartwords/","maker":"The Game Band","f":"D","move":"Use words as probes that provoke contextual clues.","take":"Make hints depend on the guess.","h":[4,5,5,5,7,9,11,9,9,6,8,10,13,15,16,20,21]},{"name":"Hooked","url":"https://playlin.io/game/hooked/","maker":"Moonshot Games","f":"R","move":"Produce many valid examples under a clock with rarity bonuses.","take":"Trade easy volume for higher value.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,34,27,22,22]},{"name":"Eraly","url":"https://playlin.io/game/eraly/","maker":"","f":"E","move":"Place events in time with era-dependent tolerance.","take":"Scale precision demands to uncertainty.","h":[0,0,0,0,0,0,0,0,0,0,0,20,18,16,17,19,23]},{"name":"Middle Word","url":"https://playlin.io/game/middle-word/","maker":"PZL Games","f":"D","move":"Narrow an alphabetical interval with direction and distance.","take":"Display the shrinking search area.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,40,32,26,24]},{"name":"Kabloom","url":"https://playlin.io/game/kabloom/","maker":"","f":"B","move":"Answer successive prompts without reusing answers.","take":"Give an easy choice an opportunity cost.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,25]},{"name":"Babushka","url":"https://playlin.io/game/mayhex-babushka/","maker":"Mayhex · mayhex.gg","f":"B","move":"Build an ascending chain of ranked items.","take":"A small success leaves room for future moves.","h":[0,0,0,0,0,0,0,0,0,0,0,0,31,21,19,23,26]},{"name":"Seldom","url":"https://playlin.io/game/seldom/","maker":"","f":"R","move":"Offer five different unusual responses to one prompt.","take":"Reward depth within one category.","h":[40,24,21,20,24,20,29,31,34,40,0,31,23,20,23,24,27]},{"name":"4 × 3","url":"https://playlin.io/game/hank-green-4x3/","maker":"Hank Green","f":"G","move":"Build four triplets with one shared item.","take":"Let a single clue support multiple interpretations.","h":[5,6,4,4,4,7,8,12,12,15,15,15,17,18,24,27,28]},{"name":"Hundo","url":"https://playlin.io/game/hundo/","maker":"Kasper","f":"E","move":"Estimate five bounded numbers and minimize total error.","take":"Give errors consistent units across rounds.","h":[0,0,0,0,0,0,0,37,18,13,13,13,16,17,22,28,29]},{"name":"Ribbit","url":"https://playlin.io/game/ribbit/","maker":"Zach Gage · Puzzmo","f":"B","move":"Find words while letters disappear and hidden pieces emerge.","take":"Let the board change after each solve.","h":[18,21,25,27,28,31,37,0,0,0,0,0,0,0,0,0,30]},{"name":"Globle","url":"https://playlin.io/game/globle/","maker":"Trainwreck Labs","f":"D","move":"Guess countries and use distance heat to narrow the target.","take":"Turn misses into spatial information.","h":[11,12,13,12,12,14,16,20,22,22,17,22,20,19,21,25,31]},{"name":"Boreen England","url":"https://playlin.io/game/boreen-england/","maker":"Oisín McKnight","f":"R","move":"Advance on a road with uncommon answers in a regional edition.","take":"Reuse a format with a related community.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32]},{"name":"Wordle","url":"https://playlin.io/game/wordle/","maker":"Josh Wardle · NYT Games","f":"D","move":"Infer a word from letter membership and position.","take":"Separate two kinds of partial success.","h":[30,34,31,28,26,24,20,21,21,23,22,23,25,23,26,29,33]},{"name":"Spotle","url":"https://playlin.io/game/spotle/","maker":"Flatwhite Studios","f":"D","move":"Identify an artist using multiple attribute comparisons.","take":"Expose which dimensions improved.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,37,35,34]},{"name":"Scrandle 2","url":"https://playlin.io/game/scrandle/","maker":"danbo","f":"C","move":"Pick the more popular of two food photos.","take":"Separate personal taste from a forecast.","h":[10,13,14,13,14,16,17,19,20,21,21,26,27,29,34,34,35]},{"name":"Songless","url":"https://playlin.io/game/songless/","maker":"Lessgames","f":"D","move":"Recognize a recording from progressively longer excerpts.","take":"Offer more evidence at a score cost.","h":[3,4,6,8,10,12,14,14,17,17,16,25,28,38,38,39,36]},{"name":"LINKLIT","url":"https://playlin.io/game/linklit/","maker":"","f":"G","move":"Form overlapping phrases between two endpoints.","take":"Make every interior answer satisfy two clues.","h":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,37]},{"name":"MapTap","url":"https://playlin.io/game/map-tap/","maker":"John Donham · nibble.games","f":"E","move":"Pin cities on a globe and score distance.","take":"Show exactly where the miss landed.","h":[21,18,16,15,16,17,18,23,28,27,31,32,34,35,36,36,38]},{"name":"Connections","url":"https://playlin.io/game/connections/","maker":"NYT Games","f":"G","move":"Partition a set into hidden categories.","take":"Leave plausible but incompatible groupings.","h":[20,26,27,23,27,22,23,26,24,24,26,29,29,31,35,38,39]},{"name":"Bracket City","url":"https://playlin.io/game/bracket-city/","maker":"The Atlantic","f":"G","move":"Resolve nested clues to complete a passage.","take":"Each answer changes what can be read next.","h":[33,39,0,0,0,0,0,0,0,0,0,0,37,39,40,40,40]},{"name":"Vexle","url":"https://playlin.io/game/vexle/","maker":"VEXLE","f":"B","move":"Recall a flag or color regions with feedback.","take":"Offer reconstruction and deduction on the same theme.","h":[7,9,12,16,22,37,40,0,0,0,0,0,0,0,0,0,0]},{"name":"enclose.horse","url":"https://playlin.io/game/enclose-horse/","maker":"","f":"B","move":"Enclose the largest area with scarce walls.","take":"Make the cost of a move visible.","h":[8,11,11,14,13,21,31,36,0,0,0,0,0,0,0,0,0]},{"name":"Loopy River","url":"https://playlin.io/game/loopy-river/","maker":"Inkwell Games","f":"B","move":"Trace a path through every tile once.","take":"Let an early choice constrain the finish.","h":[9,7,8,6,6,8,9,15,15,20,23,28,33,0,0,0,0]},{"name":"Magnitudle","url":"https://playlin.io/game/magnitudle/","maker":"SideQuestTeej · GriddleLink Games","f":"E","move":"Estimate a real quantity and compare accuracy.","take":"Make orders of magnitude playable.","h":[12,8,7,7,11,13,15,18,25,28,38,0,0,0,0,0,0]},{"name":"Pyralinks","url":"https://playlin.io/game/pyralinks/","maker":"TMBoyz LLC","f":"G","move":"Fit fragments into a hierarchy of related pairs.","take":"Require local and global consistency.","h":[0,19,9,11,15,11,12,11,13,14,18,27,22,30,0,0,0]},{"name":"Pokennection","url":"https://playlin.io/game/pokennection/","maker":"Jhonathan Barreiro","f":"G","move":"Group characters through shared properties.","take":"Use specialist knowledge to build categories.","h":[14,14,15,10,9,10,13,16,19,25,29,0,0,0,0,0,0]},{"name":"Draw the Border","url":"https://playlin.io/game/draw-the-border/","maker":"Zimo","f":"E","move":"Draw a national outline and compare the overlap.","take":"Score a freehand memory objectively.","h":[0,0,0,0,0,6,6,8,8,10,11,16,19,22,25,30,0]},{"name":"Originle","url":"https://playlin.io/game/originle/","maker":"","f":"D","move":"Identify a guest’s home country from successive clues.","take":"Make the player decide when to stop.","h":[0,0,0,0,0,0,4,5,5,8,0,0,0,0,0,0,0]},{"name":"Majority","url":"https://playlin.io/game/majority/","maker":"Eliass ElAlaoui","f":"C","move":"Predict the most frequent reply.","take":"Show how well the player models peers.","h":[0,0,0,31,19,15,10,13,10,12,14,17,26,26,28,33,0]},{"name":"Feetle","url":"https://playlin.io/game/feetle/","maker":"feetle.fun","f":"B","move":"Find a short legal word transformation.","take":"Change the destination while keeping the move rule.","h":[0,0,0,0,0,0,0,2,4,7,10,14,21,27,39,0,0]},{"name":"Range Squeeze","url":"https://playlin.io/game/range-squeeze/","maker":"Kefi Games","f":"E","move":"Choose the narrowest interval that contains the answer.","take":"Let the player declare confidence before seeing the result.","h":[0,0,0,0,0,0,0,10,14,19,28,0,0,0,0,0,0]}],"d":["2026-09-07","2026-09-14","2026-09-21","2026-09-28","2026-10-05","2026-10-12","2026-10-19","2026-10-26","2026-11-02","2026-11-09","2026-11-16","2026-11-23","2026-11-30","2026-12-07","2026-12-14","2026-12-21","2026-12-28"],"archive":[["Krillion","Number Waffle","Songless","Dartwords","4 × 3","Poople","Vexle","enclose.horse","Loopy River","Scrandle 2","Globle","Magnitudle","Daily Tens","Pokennection","Parseword","18 Words","Stackdown","Ribbit","Clueless","Connections","MapTap","Cinematrix","Top Answer Club","Crosstune","Mini Murdle","Tungle","Jeffgoldblumle","One Word Search","Chessle","Wordle","Estimatle","Wirespan","Bracket City","Venn Puzzle","Murdle","Wordspine","FilmLink","TravelGuessr","Fishdle","Seldom"],["Krillion","Size It Up","Number Waffle","Songless","Dartwords","4 × 3","Loopy River","Magnitudle","Vexle","Poople","enclose.horse","Globle","Scrandle 2","Pokennection","Daily Tens","Cinematrix","Parseword","MapTap","Pyralinks","Stackdown","Ribbit","18 Words","Clueless","Seldom","Beeswax","Connections","Top Answer Club","The Loop","Mini Murdle","Estimatle","Crosstune","TravelGuessr","Murdle","Wordle","Jeffgoldblumle","One Word Search","Fishdle","Venn Puzzle","Bracket City","Tungle"],["Size It Up","Krillion","Number Waffle","4 × 3","Dartwords","Songless","Magnitudle","Loopy River","Pyralinks","Poople","enclose.horse","Vexle","Globle","Scrandle 2","Pokennection","MapTap","Daily Tens","Parseword","FactMap","Cinematrix","Seldom","GeoSlice","Stackdown","Clueless","Ribbit","The Loop","Connections","18 Words","GnarlyQ","Top Answer Club","Wordle","Mini Murdle","Murdle","Estimatle","Beeswax","Venn Puzzle","TravelGuessr","One Word Search","Crosstune","Around Here Somewhere"],["Krillion","Size It Up","Number Waffle","4 × 3","Dartwords","Loopy River","Magnitudle","Songless","Poople","Pokennection","Pyralinks","Globle","Scrandle 2","enclose.horse","MapTap","Vexle","Daily Tens","FactMap","Cinematrix","Seldom","GeoSlice","Stackdown","Connections","Clueless","Namesake","Wrodeo","Ribbit","Wordle","Horsle","Parseword","Majority","The Loop","Estimatle","Crosstune","One Word Search","Around Here Somewhere","Top Answer Club","Murdle","GnarlyQ","18 Words"],["Krillion","Size It Up","Number Waffle","4 × 3","Poople","Loopy River","Dartwords","Layers","Pokennection","Songless","Magnitudle","Globle","enclose.horse","Scrandle 2","Pyralinks","MapTap","Daily Tens","Cinematrix","Majority","FactMap","GeoSlice","Vexle","Wrodeo","Seldom","Stackdown","Wordle","Connections","Ribbit","The Loop","Namesake","Clueless","Murdle","GnarlyQ","Horsle","Crosstune","Top Answer Club","Estimatle","18 Words","Around Here Somewhere","One Word Search"],["Krillion","Size It Up","Layers","Number Waffle","Poople","Draw the Border","4 × 3","Loopy River","Dartwords","Pokennection","Pyralinks","Songless","Magnitudle","Globle","Majority","Scrandle 2","MapTap","Cinematrix","Daily Tens","Seldom","enclose.horse","Connections","GeoSlice","Wordle","FactMap","Namesake","GnarlyQ","Crowdle","Murdle","Stackdown","Ribbit","Horsle","Clueless","Wrodeo","The Loop","Chainle","Vexle","Top Answer Club","18 Words","Fermi"],["Krillion","Size It Up","Layers","Originle","Number Waffle","Draw the Border","Poople","4 × 3","Loopy River","Majority","Dartwords","Pyralinks","Pokennection","Songless","Magnitudle","Globle","Scrandle 2","MapTap","Crowdle","Wordle","Cinematrix","GnarlyQ","Connections","Daily Tens","Namesake","Top Answer Club","The Loop","GeoSlice","Seldom","FactMap","enclose.horse","Fermi","Murdle","Chainle","Clueless","Stackdown","Ribbit","18 Words","Horsle","Vexle"],["Krillion","Feetle","Size It Up","Layers","Originle","Number Waffle","Poople","Draw the Border","Dartwords","Range Squeeze","Pyralinks","4 × 3","Majority","Songless","Loopy River","Pokennection","Crowdle","Magnitudle","Scrandle 2","Globle","Wordle","Moonshot","MapTap","Top Answer Club","GnarlyQ","Connections","Cinematrix","Daily Tens","The Loop","FactMap","Seldom","Namesake","Fermi","Murdle","GeoSlice","enclose.horse","Hundo","Stackdown","Chainle","Clueless"],["Krillion","Size It Up","Layers","Feetle","Originle","Number Waffle","Poople","Draw the Border","Dartwords","Majority","Moonshot","4 × 3","Pyralinks","Range Squeeze","Loopy River","Crowdle","Songless","Hundo","Pokennection","Scrandle 2","Wordle","Globle","Top Answer Club","Connections","Magnitudle","Perceptle","GnarlyQ","MapTap","Daily Tens","The Loop","Cinematrix","Chainle","FactMap","Seldom","Murdle","Costcodle","Clueless","Farflung","Namesake","Fermi"],["Krillion","Size It Up","Layers","Number Waffle","Poople","Dartwords","Feetle","Originle","Moonshot","Draw the Border","Perceptle","Majority","Hundo","Pyralinks","4 × 3","Crowdle","Songless","Farflung","Range Squeeze","Loopy River","Scrandle 2","Globle","Wordle","Connections","Pokennection","Namesake","MapTap","Magnitudle","Top Answer Club","Daily Tens","Costcodle","FactMap","GnarlyQ","The Loop","Cinematrix","Chainle","Clueless","Murdle","Fermi","Seldom"],["Krillion","Size It Up","Extraplot","Layers","Number Waffle","Poople","Perceptle","Dartwords","Moonshot","Feetle","Draw the Border","Farflung","Hundo","Majority","4 × 3","Songless","Globle","Pyralinks","Wonderhop","Crowdle","Scrandle 2","Wordle","Loopy River","Namesake","Costcodle","Connections","Atless","Range Squeeze","Pokennection","FactMap","MapTap","Daily Tens","Cinematrix","Murdle","The Loop","Chainle","GnarlyQ","Magnitudle","Fermi","Top Answer Club"],["Krillion","Extraplot","Perceptle","Size It Up","Layers","Number Waffle","Poople","Farflung","Moonshot","Dartwords","Wonderhop","Eurillion","Hundo","Feetle","4 × 3","Draw the Border","Majority","Jinxed","Crowdle","Eraly","Cliffle","Globle","Wordle","Namesake","Songless","Scrandle 2","Pyralinks","Loopy River","Connections","Costcodle","Seldom","MapTap","Far-Fetched","Daily Game Train","FactMap","Chainle","Daily Tens","The Loop","Atless","GnarlyQ"],["Krillion","Perceptle","Extraplot","Layers","Size It Up","Number Waffle","Poople","Cliffle","Farflung","Moonshot","Wonderhop","Eurillion","Dartwords","Crowdle","Jinxed","Hundo","4 × 3","Eraly","Draw the Border","Globle","Feetle","Pyralinks","Seldom","Namesake","Wordle","Majority","Scrandle 2","Songless","Connections","Far-Fetched","Babushka","Daily Game Train","Loopy River","MapTap","The Loop","Costcodle","Bracket City","GnarlyQ","Daily Tens","FactMap"],["Krillion","Perceptle","Extraplot","Size It Up","Layers","Number Waffle","Poople","Wonderhop","Eurillion","Farflung","Cliffle","Moonshot","Crowdle","Jinxed","Dartwords","Eraly","Hundo","4 × 3","Globle","Seldom","Babushka","Draw the Border","Wordle","Far-Fetched","Namesake","Majority","Feetle","Doctordle","Scrandle 2","Pyralinks","Connections","Marveldle","Crease","Hooked","MapTap","GnarlyQ","The Loop","Songless","Bracket City","Middle Word"],["Krillion","Perceptle","Crowdle","Extraplot","Variant","Size It Up","Number Waffle","Layers","Wonderhop","Poople","Eurillion","Cliffle","Moonshot","Farflung","Jinxed","Dartwords","Eraly","Marveldle","Babushka","Boreen","Globle","Hundo","Seldom","4 × 3","Draw the Border","Wordle","Hooked","Majority","Crease","Far-Fetched","Doctordle","Middle Word","Namesake","Scrandle 2","Connections","MapTap","Spotle","Songless","Feetle","Bracket City"],["Krillion","Variant","Perceptle","Crowdle","Wonderhop","Size It Up","MedRare","Extraplot","Number Waffle","Layers","Eurillion","Poople","Farflung","Jinxed","Cliffle","Moonshot","Marveldle","Boreen","Eraly","Dartwords","Crease","Hooked","Babushka","Seldom","Globle","Middle Word","4 × 3","Hundo","Wordle","Draw the Border","Minellion","Kabloom","Majority","Scrandle 2","Spotle","MapTap","Far-Fetched","Connections","Songless","Bracket City"],["Krillion","Variant","Perceptle","Crowdle","MedRare","Wonderhop","Number Waffle","Size It Up","Extraplot","Minellion","Layers","Poople","Jinxed","Eurillion","Marveldle","Farflung","Boreen","Crease","Moonshot","Cliffle","Dartwords","Hooked","Eraly","Middle Word","Kabloom","Babushka","Seldom","4 × 3","Hundo","Ribbit","Globle","Boreen England","Wordle","Spotle","Scrandle 2","Songless","LINKLIT","MapTap","Connections","Bracket City"]]};
+const el=id=>document.getElementById(id),f={E:'Precision and bounds',R:'Rarity and collisions',P:'Mixed perception',D:'Progressive identification',C:'Predict the crowd',G:'Associations and groups',B:'Changing state and constraints'};
+for(let [k,v] of Object.entries(f))el('family').add(new Option(v,k));
+function render(){
+let mode=el('sample').value,a=data.r.filter((r,i)=>(mode=='current'?i<40:mode=='extra'?i>=40:mode=='ten'?r.h.some(n=>n&&n<=10):true)&&(!el('family').value||el('family').value==r.f)&&[r.name,r.move,r.take,r.maker].join(' ').toLowerCase().includes(el('q').value.toLowerCase()));
+el('count').textContent=a.length+' titles · '+a.filter(r=>r.h.some(n=>n&&n<=10)).length+' reached the top ten · '+a.reduce((t,r)=>t+r.h.filter(n=>n&&n<=10).length,0)+' weekly top-ten positions';
+el('body').innerHTML=a.map(r=>'<tr><td>'+(r.h[16]||'—')+'</td><td><a href="'+r.url+'">'+r.name+'</a><span>'+(r.maker||'Credit unverified')+'</span></td><td><b>'+f[r.f]+'</b><br>'+r.move+'</td><td>'+r.take+'</td><td><div class=strip>'+r.h.map((n,i)=>'<i title="'+data.d[i]+' · '+(n||'out')+'" class="'+(!n?'':n<=10?'top':n<=20?'mid':'low')+'"></i>').join('')+'</div><details><summary>'+r.h.filter(Boolean).length+' appearances</summary>'+r.h.map((n,i)=>data.d[i].slice(5)+' · '+(n||'—')).join('<br>')+'</details></td></tr>').join('')}
+for(let id of ['sample','family','q'])el(id).oninput=render;
+data.d.forEach((d,i)=>{el('week').add(new Option(d,i));el('weeks').innerHTML+='<a href="https://playlin.io/charts/'+d+'/">'+d.slice(5)+'</a>'});
+el('week').onchange=()=>el('archive').innerHTML=data.archive[el('week').value].map(n=>'<li>'+n+'</li>').join('');
+el('week').value=16;el('week').onchange();render()
+
+if(matchMedia('(max-width:900px)').matches)el('toc').open=false;
+document.querySelectorAll('[data-family]').forEach(a=>a.onclick=()=>{el('q').value='';el('family').value=a.dataset.family;el('sample').value='current';render();document.querySelector('.grid').scrollTop=0});
+function calc(){const [fee,v,p,r]=['fee','views','pct','ret'].map(k=>Number(el(k).value)),u=v*p/100,usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});el('result').textContent=fee<0||p>100||p<0||v<0||r<0||r>u?'Check the inputs. Returners cannot exceed target views.':Math.round(u).toLocaleString('en-US')+' US views · '+(u?usd(1000*fee/u):'Unknown')+' per thousand US views · '+(r?usd(fee/r):'Unknown')+' per US returner'}
+document.querySelectorAll('input[type=number]').forEach(x=>x.oninput=calc);calc();
+const headings=[...document.querySelectorAll('article h2,article h3')],menu=[...document.querySelectorAll('nav a')];let previous=-1;
+function highlight(){let n=0;headings.forEach((x,i)=>{if(x.getBoundingClientRect().top<110)n=i});if(n===previous)return;previous=n;menu.forEach((x,i)=>x.classList.toggle('active',i===n));const rail=document.querySelector('nav');if(innerWidth>900)rail.scrollTop=Math.max(0,menu[n].offsetTop-rail.clientHeight*.42)}
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script></body></html>
